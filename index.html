@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Lessons</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts for "Inter" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .lesson-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            background-image: linear-gradient(to right, #6366f1, #8b5cf6);
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(139, 92, 246, 0.6);
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #4f46e5;
+            transition: width 0.3s ease;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 md:p-8">
+
+    <div class="container max-w-4xl mx-auto bg-white rounded-3xl p-6 md:p-10 lesson-card">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-2">Math Lessons</h1>
+            <p class="text-lg text-gray-600">A journey to master quadratic equations.</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="flex justify-center space-x-4 mb-8">
+            <button id="nav-lesson1" class="btn-secondary font-bold py-2 px-6 rounded-xl">Lesson 1</button>
+            <button id="nav-lesson2" class="btn-secondary font-bold py-2 px-6 rounded-xl">Lesson 2</button>
+            <button id="nav-lesson3" class="btn-secondary font-bold py-2 px-6 rounded-xl">Lesson 3</button>
+            <button id="nav-lesson4" class="btn-secondary font-bold py-2 px-6 rounded-xl">Lesson 4</button>
+            <button id="nav-lesson5" class="btn-secondary font-bold py-2 px-6 rounded-xl">Lesson 5</button>
+            <button id="nav-lesson6" class="btn-primary text-white font-bold py-2 px-6 rounded-xl">Lesson 6</button>
+        </nav>
+
+        <!-- Main Lesson Content Container -->
+        <main class="space-y-8">
+            
+            <!-- Lesson 1: The Order of Operations (PEMDAS) -->
+            <div id="lesson1" class="lesson hidden">
+                <h2 class="text-2xl md:text-3xl font-semibold text-indigo-700 mb-4">Lesson 1: The Order of Operations (PEMDAS)</h2>
+                
+                <!-- Introduction -->
+                <section class="mb-6 bg-indigo-50 p-6 rounded-2xl border border-indigo-200">
+                    <p class="text-gray-700 leading-relaxed">
+                        Have you ever looked at a math problem like 2 + 3 x 4 and wondered if you should add first or multiply first? The answer you get changes completely depending on which operation you do. To make sure everyone gets the same correct answer, mathematicians created a specific rule: the <b>order of operations</b>.
+                    </p>
+                    <p class="text-gray-700 mt-4 leading-relaxed">
+                        The order of operations is a set of rules that tells you the correct sequence to solve any mathematical expression. It's like a universal language for math. The most common way to remember this order is with the acronym <b>PEMDAS</b>. Following these steps consistently will help you solve problems accurately and build a strong foundation for more complex algebra.
+                    </p>
+                </section>
+
+                <!-- PEMDAS Breakdown -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">The PEMDAS Breakdown</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <span class="font-bold text-lg text-indigo-500 mr-4">P</span>
+                            <div>
+                                <strong class="text-lg">Parentheses</strong>
+                                <p class="text-gray-600">Solve all operations inside parentheses first. This includes brackets and braces.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <span class="font-bold text-lg text-indigo-500 mr-4">E</span>
+                            <div>
+                                <strong class="text-lg">Exponents</strong>
+                                <p class="text-gray-600">Solve any exponents or roots. This means squaring a number or finding a square root.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <span class="font-bold text-lg text-indigo-500 mr-4">M/D</span>
+                            <div>
+                                <strong class="text-lg">Multiplication and Division</strong>
+                                <p class="text-gray-600">Perform all multiplication and division from left to right. They have equal priority.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <span class="font-bold text-lg text-indigo-500 mr-4">A/S</span>
+                            <div>
+                                <strong class="text-lg">Addition and Subtraction</strong>
+                                <p class="text-gray-600">Perform all addition and subtraction from left to right. They also have equal priority.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Examples -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Examples</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                            <p class="font-bold text-lg text-gray-800 mb-2">Example 1: 10 + 2 x 5</p>
+                            <p class="text-gray-700">
+                                <strong>Step 1:</strong> Multiplication first (M): 2 x 5 = 10<br>
+                                <strong>Step 2:</strong> Addition next (A): 10 + 10 = 20<br>
+                                <strong>Answer:</strong> 20
+                            </p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                            <p class="font-bold text-lg text-gray-800 mb-2">Example 2: (8 - 2) x 3^2 + 1</p>
+                            <p class="text-gray-700">
+                                <strong>Step 1:</strong> Parentheses first (P): 8 - 2 = 6<br>
+                                <strong>Step 2:</strong> Exponents next (E): 3^2 = 9<br>
+                                <strong>Step 3:</strong> Multiplication (M): 6 x 9 = 54<br>
+                                <strong>Step 4:</strong> Addition (A): 54 + 1 = 55<br>
+                                <strong>Answer:</strong> 55
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Practice Problem -->
+                <section class="bg-indigo-100 p-6 rounded-2xl text-center border border-indigo-300">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Practice Problem</h3>
+                    <p id="problem1" class="text-3xl font-mono font-bold text-gray-900 mb-4">5 + 2 * 3</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="number" id="user-answer1" placeholder="Enter your answer" class="p-3 w-full sm:w-64 rounded-xl border-2 border-gray-300 text-gray-800 focus:outline-none focus:border-indigo-500 transition-colors" />
+                        <button id="submit-btn1" class="btn-primary text-white font-bold py-3 px-8 rounded-xl w-full sm:w-auto">
+                            Submit <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                    <div id="feedback1" class="mt-4 text-center text-lg font-semibold"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="show-answer-btn1" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Show Answer <i class="fas fa-eye ml-2"></i>
+                        </button>
+                        <button id="skip-problem-btn1" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Skip <i class="fas fa-forward ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill1" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text1" class="text-sm text-gray-600 mt-2"></p>
+                    <button id="new-problem-btn1" class="btn-secondary text-gray-700 font-bold py-2 px-6 mt-4 rounded-xl hidden">
+                        New Problem <i class="fas fa-redo-alt ml-2"></i>
+                    </button>
+                </section>
+            </div>
+
+            <!-- Lesson 2: Working with Integers and Real Numbers -->
+            <div id="lesson2" class="lesson hidden">
+                <h2 class="text-2xl md:text-3xl font-semibold text-indigo-700 mb-4">Lesson 2: Working with Integers</h2>
+                
+                <!-- Introduction -->
+                <section class="mb-6 bg-indigo-50 p-6 rounded-2xl border border-indigo-200">
+                    <p class="text-gray-700 leading-relaxed">
+                        Numbers aren't always positive! In algebra, you'll work with **integers**, which are all the whole numbers and their negative counterparts. This lesson will show you the simple rules for adding, subtracting, multiplying, and dividing with positive and negative numbers. Getting these rules down is essential for solving equations correctly.
+                    </p>
+                </section>
+
+                <!-- Addition and Subtraction Rules -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Addition and Subtraction Rules</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Adding two positive numbers:</strong> Simply add them as you normally would. <span class="font-mono text-gray-800">5 + 3 = 8</span>
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Adding two negative numbers:</strong> Add their values and keep the negative sign. <span class="font-mono text-gray-800">-5 + (-3) = -8</span>
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Adding a positive and a negative number:</strong> Subtract the smaller value from the larger one. The sign of the answer is the same as the sign of the larger number. <span class="font-mono text-gray-800">5 + (-3) = 2</span> and <span class="font-mono text-gray-800">-5 + 3 = -2</span>
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Subtracting a negative number:</strong> This is the same as adding a positive number. <span class="font-mono text-gray-800">5 - (-3) = 5 + 3 = 8</span>
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Multiplication and Division Rules -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Multiplication and Division Rules</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Same signs:</strong> If both numbers have the same sign (both positive or both negative), the answer is always **positive**. <span class="font-mono text-gray-800">(-5) x (-3) = 15</span> and <span class="font-mono text-gray-800">10 / 2 = 5</span>
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Different signs:</strong> If the numbers have different signs (one positive, one negative), the answer is always **negative**. <span class="font-mono text-gray-800">(-5) x 3 = -15</span> and <span class="font-mono text-gray-800">10 / (-2) = -5</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Practice Problem -->
+                <section class="bg-indigo-100 p-6 rounded-2xl text-center border border-indigo-300">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Practice Problem</h3>
+                    <p id="problem2" class="text-3xl font-mono font-bold text-gray-900 mb-4">-10 + 5</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="number" id="user-answer2" placeholder="Enter your answer" class="p-3 w-full sm:w-64 rounded-xl border-2 border-gray-300 text-gray-800 focus:outline-none focus:border-indigo-500 transition-colors" />
+                        <button id="submit-btn2" class="btn-primary text-white font-bold py-3 px-8 rounded-xl w-full sm:w-auto">
+                            Submit <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                    <div id="feedback2" class="mt-4 text-center text-lg font-semibold"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="show-answer-btn2" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Show Answer <i class="fas fa-eye ml-2"></i>
+                        </button>
+                        <button id="skip-problem-btn2" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Skip <i class="fas fa-forward ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill2" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text2" class="text-sm text-gray-600 mt-2"></p>
+                    <button id="new-problem-btn2" class="btn-secondary text-gray-700 font-bold py-2 px-6 mt-4 rounded-xl hidden">
+                        New Problem <i class="fas fa-redo-alt ml-2"></i>
+                    </button>
+                </section>
+            </div>
+
+            <!-- Lesson 3: The Distributive Property -->
+            <div id="lesson3" class="lesson hidden">
+                <h2 class="text-2xl md:text-3xl font-semibold text-indigo-700 mb-4">Lesson 3: The Distributive Property</h2>
+                
+                <!-- Introduction -->
+                <section class="mb-6 bg-indigo-50 p-6 rounded-2xl border border-indigo-200">
+                    <p class="text-gray-700 leading-relaxed">
+                        The **distributive property** is a powerful tool in algebra that lets you simplify expressions by multiplying a single term outside a parenthesis with each term inside the parenthesis. Think of it as "distributing" the outside number to every term within. The general form of the property is a(b+c) = ab + ac.
+                    </p>
+                </section>
+
+                <!-- Distributive Property Breakdown -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">How It Works</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">The Rule:</strong> Multiply the term outside the parentheses by each term inside the parentheses.
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Example:</strong> To solve 5(x + 2), you distribute the 5 to both the x and the 2.
+                            <p class="text-gray-600 mt-2">
+                                <strong>Step 1:</strong> Multiply 5 x x to get 5x<br>
+                                <strong>Step 2:</strong> Multiply 5 x 2 to get 10<br>
+                                <strong>Step 3:</strong> Combine them: 5x + 10<br>
+                                <strong>Answer:</strong> 5x + 10
+                            </p>
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Another Example:</strong> To solve 3(2x - 4), you distribute the 3 to both 2x and -4.
+                            <p class="text-gray-600 mt-2">
+                                <strong>Step 1:</strong> Multiply 3 x 2x to get 6x<br>
+                                <strong>Step 2:</strong> Multiply 3 x -4 to get -12<br>
+                                <strong>Step 3:</strong> Combine them: 6x - 12<br>
+                                <strong>Answer:</strong> 6x - 12
+                            </p>
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Practice Problem -->
+                <section class="bg-indigo-100 p-6 rounded-2xl text-center border border-indigo-300">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Practice Problem</h3>
+                    <p id="problem3" class="text-3xl font-mono font-bold text-gray-900 mb-4">4(x + 3)</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="text" id="user-answer3" placeholder="Enter your answer (e.g., 5x+10)" class="p-3 w-full sm:w-64 rounded-xl border-2 border-gray-300 text-gray-800 focus:outline-none focus:border-indigo-500 transition-colors" />
+                        <button id="submit-btn3" class="btn-primary text-white font-bold py-3 px-8 rounded-xl w-full sm:w-auto">
+                            Submit <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                    <div id="feedback3" class="mt-4 text-center text-lg font-semibold"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="show-answer-btn3" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Show Answer <i class="fas fa-eye ml-2"></i>
+                        </button>
+                        <button id="skip-problem-btn3" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Skip <i class="fas fa-forward ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill3" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text3" class="text-sm text-gray-600 mt-2"></p>
+                    <button id="new-problem-btn3" class="btn-secondary text-gray-700 font-bold py-2 px-6 mt-4 rounded-xl hidden">
+                        New Problem <i class="fas fa-redo-alt ml-2"></i>
+                    </button>
+                </section>
+            </div>
+
+            <!-- Lesson 4: Combining Like Terms -->
+            <div id="lesson4" class="lesson hidden">
+                <h2 class="text-2xl md:text-3xl font-semibold text-indigo-700 mb-4">Lesson 4: Combining Like Terms</h2>
+                
+                <!-- Introduction -->
+                <section class="mb-6 bg-indigo-50 p-6 rounded-2xl border border-indigo-200">
+                    <p class="text-gray-700 leading-relaxed">
+                        **Combining like terms** is a crucial skill in algebra that allows you to simplify long expressions. A "term" is a single number, a variable, or a combination of a number and a variable. "Like terms" are terms that have the exact same variable part, including the exponent. For example, 3x and 7x are like terms, but 3x and 3x^2 are not.
+                    </p>
+                    <p class="text-gray-700 mt-4 leading-relaxed">
+                        You can only add or subtract like terms. Think of them as objects: you can add 5 apples and 3 apples to get 8 apples, but you can't add 5 apples and 3 bananas. In algebra, you add or subtract the numerical part (the coefficient) and keep the variable part the same.
+                    </p>
+                </section>
+
+                <!-- Rules and Examples -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">The Rules for Combining</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Identify Like Terms:</strong> Find all the terms in the expression that have the same variable part.
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Combine the Coefficients:</strong> Add or subtract the numbers in front of the like terms.
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Example:</strong> To simplify 5x + 3y + 2x - y, you would:
+                            <p class="text-gray-600 mt-2">
+                                <strong>Step 1:</strong> Group like terms: (5x + 2x) and (3y - y)<br>
+                                <strong>Step 2:</strong> Combine the coefficients: (5+2)x and (3-1)y<br>
+                                <strong>Step 3:</strong> Simplify: 7x + 2y<br>
+                                <strong>Answer:</strong> 7x + 2y
+                            </p>
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Practice Problem -->
+                <section class="bg-indigo-100 p-6 rounded-2xl text-center border border-indigo-300">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Practice Problem</h3>
+                    <p id="problem4" class="text-3xl font-mono font-bold text-gray-900 mb-4">7x + 2 + 3x - 5</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="text" id="user-answer4" placeholder="Enter your answer (e.g., 5x+10)" class="p-3 w-full sm:w-64 rounded-xl border-2 border-gray-300 text-gray-800 focus:outline-none focus:border-indigo-500 transition-colors" />
+                        <button id="submit-btn4" class="btn-primary text-white font-bold py-3 px-8 rounded-xl w-full sm:w-auto">
+                            Submit <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                    <div id="feedback4" class="mt-4 text-center text-lg font-semibold"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="show-answer-btn4" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Show Answer <i class="fas fa-eye ml-2"></i>
+                        </button>
+                        <button id="skip-problem-btn4" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Skip <i class="fas fa-forward ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill4" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text4" class="text-sm text-gray-600 mt-2"></p>
+                    <button id="new-problem-btn4" class="btn-secondary text-gray-700 font-bold py-2 px-6 mt-4 rounded-xl hidden">
+                        New Problem <i class="fas fa-redo-alt ml-2"></i>
+                    </button>
+                </section>
+            </div>
+
+            <!-- Lesson 5: Solving One- and Two-Step Equations -->
+            <div id="lesson5" class="lesson hidden">
+                <h2 class="text-2xl md:text-3xl font-semibold text-indigo-700 mb-4">Lesson 5: Solving One- and Two-Step Equations</h2>
+                
+                <!-- Introduction -->
+                <section class="mb-6 bg-indigo-50 p-6 rounded-2xl border border-indigo-200">
+                    <p class="text-gray-700 leading-relaxed">
+                        Solving an equation is like finding the missing piece of a puzzle. Your goal is to figure out the value of the variable (like x or y) that makes the equation true. The key to solving any equation is to **isolate the variable** by using inverse operations.
+                    </p>
+                    <p class="text-gray-700 mt-4 leading-relaxed">
+                        The golden rule of algebra is: **Whatever you do to one side of the equation, you must do to the other side.** This keeps the equation balanced, like a scale, and ensures the equality remains true.
+                    </p>
+                </section>
+
+                <!-- One-Step Equations -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">One-Step Equations</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Example:</strong> Solve for x in the equation x + 5 = 12.
+                            <p class="text-gray-600 mt-2">
+                                The variable x has a 5 being added to it. The inverse of adding 5 is subtracting 5.
+                                <strong>Step 1:</strong> Subtract 5 from both sides: x + 5 - 5 = 12 - 5<br>
+                                <strong>Step 2:</strong> Simplify: x = 7<br>
+                                <strong>Answer:</strong> x = 7
+                            </p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Two-Step Equations -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Two-Step Equations</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Example:</strong> Solve for x in the equation 2x - 3 = 9.
+                            <p class="text-gray-600 mt-2">
+                                <strong>Step 1:</strong> Isolate the term with the variable (2x). Add 3 to both sides to cancel out the subtraction: 2x - 3 + 3 = 9 + 3<br>
+                                This simplifies to 2x = 12.
+                            </p>
+                            <p class="text-gray-600 mt-2">
+                                <strong>Step 2:</strong> Isolate the variable (x). The variable is being multiplied by 2. The inverse is dividing by 2. Divide both sides by 2: 2x / 2 = 12 / 2<br>
+                                This simplifies to x = 6.
+                                <strong>Answer:</strong> x = 6
+                            </p>
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Practice Problem -->
+                <section class="bg-indigo-100 p-6 rounded-2xl text-center border border-indigo-300">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Practice Problem</h3>
+                    <p id="problem5" class="text-3xl font-mono font-bold text-gray-900 mb-4">2x + 4 = 10</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="number" id="user-answer5" placeholder="Enter your answer" class="p-3 w-full sm:w-64 rounded-xl border-2 border-gray-300 text-gray-800 focus:outline-none focus:border-indigo-500 transition-colors" />
+                        <button id="submit-btn5" class="btn-primary text-white font-bold py-3 px-8 rounded-xl w-full sm:w-auto">
+                            Submit <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                    <div id="feedback5" class="mt-4 text-center text-lg font-semibold"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="show-answer-btn5" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Show Answer <i class="fas fa-eye ml-2"></i>
+                        </button>
+                        <button id="skip-problem-btn5" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Skip <i class="fas fa-forward ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill5" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text5" class="text-sm text-gray-600 mt-2"></p>
+                    <button id="new-problem-btn5" class="btn-secondary text-gray-700 font-bold py-2 px-6 mt-4 rounded-xl hidden">
+                        New Problem <i class="fas fa-redo-alt ml-2"></i>
+                    </button>
+                </section>
+            </div>
+            
+            <!-- Lesson 6: Factoring out the Greatest Common Factor (GCF) -->
+            <div id="lesson6" class="lesson">
+                <h2 class="text-2xl md:text-3xl font-semibold text-indigo-700 mb-4">Lesson 6: Factoring out the Greatest Common Factor (GCF)</h2>
+                
+                <!-- Introduction -->
+                <section class="mb-6 bg-indigo-50 p-6 rounded-2xl border border-indigo-200">
+                    <p class="text-gray-700 leading-relaxed">
+                        **Factoring** is a powerful technique that is the opposite of the distributive property. Instead of multiplying a term into a parenthesis, you are pulling a common term *out* of an expression. The goal is to find the **greatest common factor (GCF)**—the largest number or variable that divides evenly into every term in the expression—and then "factor" it out. This skill is essential for simplifying expressions and will be a key step in solving quadratic equations.
+                    </p>
+                </section>
+
+                <!-- Factoring GCF Breakdown -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">How to Factor Out the GCF</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Step 1: Find the GCF.</strong> Look at the coefficients (the numbers) and the variables in each term. What is the largest number and the highest power of the variable that divides evenly into all terms?
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Step 2: Divide each term by the GCF.</strong> This will give you the new terms that will go inside the parentheses.
+                        </li>
+                        <li class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <strong class="text-lg">Step 3: Write the factored form.</strong> Place the GCF outside the parentheses and the new, divided terms inside.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Examples -->
+                <section class="mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Examples</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                            <p class="font-bold text-lg text-gray-800 mb-2">Example 1: Factor 4x + 12</p>
+                            <p class="text-gray-700">
+                                <strong>Step 1:</strong> The GCF of 4x and 12 is 4.<br>
+                                <strong>Step 2:</strong> Divide each term by 4: (4x)/4 = x and 12/4 = 3.<br>
+                                <strong>Step 3:</strong> Write the factored form: 4(x + 3).
+                            </p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                            <p class="font-bold text-lg text-gray-800 mb-2">Example 2: Factor 10y^2 - 15y</p>
+                            <p class="text-gray-700">
+                                <strong>Step 1:</strong> The GCF of 10y^2 and 15y is 5y.<br>
+                                <strong>Step 2:</strong> Divide each term by 5y: (10y^2)/(5y) = 2y and (-15y)/(5y) = -3.<br>
+                                <strong>Step 3:</strong> Write the factored form: 5y(2y - 3).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Practice Problem -->
+                <section class="bg-indigo-100 p-6 rounded-2xl text-center border border-indigo-300">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Practice Problem</h3>
+                    <p id="problem6" class="text-3xl font-mono font-bold text-gray-900 mb-4">8x + 16</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="text" id="user-answer6" placeholder="Enter your answer (e.g., 4(x+3))" class="p-3 w-full sm:w-64 rounded-xl border-2 border-gray-300 text-gray-800 focus:outline-none focus:border-indigo-500 transition-colors" />
+                        <button id="submit-btn6" class="btn-primary text-white font-bold py-3 px-8 rounded-xl w-full sm:w-auto">
+                            Submit <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                    <div id="feedback6" class="mt-4 text-center text-lg font-semibold"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="show-answer-btn6" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Show Answer <i class="fas fa-eye ml-2"></i>
+                        </button>
+                        <button id="skip-problem-btn6" class="btn-secondary text-gray-700 font-bold py-2 px-6 rounded-xl">
+                            Skip <i class="fas fa-forward ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill6" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text6" class="text-sm text-gray-600 mt-2"></p>
+                    <button id="new-problem-btn6" class="btn-secondary text-gray-700 font-bold py-2 px-6 mt-4 rounded-xl hidden">
+                        New Problem <i class="fas fa-redo-alt ml-2"></i>
+                    </button>
+                </section>
+            </div>
+
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Navigation Logic ---
+            const lessons = document.querySelectorAll('.lesson');
+            const navButtons = document.querySelectorAll('nav button');
+
+            function showLesson(lessonId) {
+                lessons.forEach(lesson => {
+                    lesson.classList.add('hidden');
+                });
+                navButtons.forEach(button => {
+                    button.classList.remove('btn-primary', 'text-white');
+                    button.classList.add('btn-secondary', 'text-gray-700');
+                });
+
+                document.getElementById(lessonId).classList.remove('hidden');
+                document.getElementById(`nav-${lessonId}`).classList.remove('btn-secondary', 'text-gray-700');
+                document.getElementById(`nav-${lessonId}`).classList.add('btn-primary', 'text-white');
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const lessonId = button.id.replace('nav-', '');
+                    showLesson(lessonId);
+                });
+            });
+
+            // Show lesson 1 by default
+            showLesson('lesson1');
+            
+            // --- Helper function for more flexible algebraic answer checking ---
+            function isAlgebraicAnswerCorrect(userAnswer, correctAnswer) {
+                // This function allows for different term orders (e.g., '3x+4' vs '4+3x')
+                // A very simple implementation for this context is to check for both forms.
+                
+                // First, remove all spaces from both strings for consistent comparison.
+                const userNormalized = userAnswer.replace(/\s/g, '');
+                const correctNormalized = correctAnswer.replace(/\s/g, '');
+
+                // Split the correct answer into terms based on '+' or '-' signs.
+                // This is a simplified approach that works for the provided problems.
+                // e.g., '10x-3' -> ['10x', '-3']
+                const correctTerms = correctNormalized.match(/(\+|-)?(\w+\^?\d*)/g) || [];
+                
+                // If there are exactly two terms, check for both possible orders.
+                if (correctTerms.length === 2) {
+                    const term1 = correctTerms[0];
+                    const term2 = correctTerms[1];
+                    const invertedCorrect = (term2.startsWith('+') ? term2.substring(1) : term2) + (term1.startsWith('+') ? '+' + term1.substring(1) : term1);
+
+                    return userNormalized === correctNormalized || userNormalized === invertedCorrect;
+                }
+
+                // For single-term or more complex answers, fall back to direct comparison.
+                return userNormalized === correctNormalized;
+            }
+            
+            // --- Common Practice Problem Logic ---
+            // Set the target number of problems to solve for mastery
+            const masteryGoal = 5;
+
+            function setupPracticeProblem(lessonNumber, problems) {
+                let correctCount = 0;
+                let currentProblem = {};
+                const problemElement = document.getElementById(`problem${lessonNumber}`);
+                const userAnswerInput = document.getElementById(`user-answer${lessonNumber}`);
+                const submitButton = document.getElementById(`submit-btn${lessonNumber}`);
+                const newProblemButton = document.getElementById(`new-problem-btn${lessonNumber}`);
+                const showAnswerButton = document.getElementById(`show-answer-btn${lessonNumber}`);
+                const skipProblemButton = document.getElementById(`skip-problem-btn${lessonNumber}`);
+                const feedbackElement = document.getElementById(`feedback${lessonNumber}`);
+                const progressFillElement = document.getElementById(`progress-fill${lessonNumber}`);
+                const progressTextElement = document.getElementById(`progress-text${lessonNumber}`);
+                
+                function setProgress() {
+                    const progressPercentage = (correctCount / masteryGoal) * 100;
+                    progressFillElement.style.width = `${Math.min(progressPercentage, 100)}%`;
+                    progressTextElement.textContent = `Progress: ${correctCount} / ${masteryGoal} correct problems`;
+                }
+
+                function getRandomProblem() {
+                    const randomIndex = Math.floor(Math.random() * problems.length);
+                    return problems[randomIndex];
+                }
+                
+                function setProblem() {
+                    currentProblem = getRandomProblem();
+                    problemElement.textContent = currentProblem.problem;
+                    userAnswerInput.value = '';
+                    feedbackElement.textContent = '';
+                    submitButton.classList.remove('hidden');
+                    showAnswerButton.classList.remove('hidden');
+                    skipProblemButton.classList.remove('hidden');
+                    newProblemButton.classList.add('hidden');
+                    userAnswerInput.disabled = false;
+                    userAnswerInput.focus();
+                    setProgress();
+                }
+
+                submitButton.addEventListener('click', () => {
+                    let userAnswer;
+                    if (userAnswerInput.type === 'number') {
+                        userAnswer = parseFloat(userAnswerInput.value); // Use parseFloat for potential decimals
+                    } else {
+                        userAnswer = userAnswerInput.value.trim();
+                    }
+                    
+                    let correctAnswer = currentProblem.answer;
+
+                    let isCorrect = false;
+                    // Use special logic for algebraic answers in lessons 3, 4, and 6
+                    if (lessonNumber === 3 || lessonNumber === 4 || lessonNumber === 6) {
+                        isCorrect = isAlgebraicAnswerCorrect(userAnswer, correctAnswer);
+                    } else {
+                        // For number answers, a simple value comparison is sufficient
+                        isCorrect = (userAnswer == correctAnswer);
+                    }
+
+                    if (isCorrect) {
+                        correctCount++;
+                        feedbackElement.textContent = 'Correct! Great job!';
+                        feedbackElement.className = 'mt-4 text-center text-green-600 font-semibold';
+                        submitButton.classList.add('hidden');
+                        showAnswerButton.classList.add('hidden');
+                        skipProblemButton.classList.add('hidden');
+                        
+                        if (correctCount >= masteryGoal) {
+                            feedbackElement.textContent = `Correct! You've mastered this lesson!`;
+                            newProblemButton.textContent = 'Continue Practice';
+                        }
+                        
+                        newProblemButton.classList.remove('hidden');
+                        userAnswerInput.disabled = true;
+                        setProgress();
+                    } else {
+                        feedbackElement.textContent = 'Oops, that\'s not right. Try again!';
+                        feedbackElement.className = 'mt-4 text-center text-red-500 font-semibold';
+                    }
+                });
+                
+                showAnswerButton.addEventListener('click', () => {
+                    feedbackElement.textContent = `The correct answer is: ${currentProblem.answer}`;
+                    feedbackElement.className = 'mt-4 text-center text-red-500 font-semibold';
+                    userAnswerInput.value = ''; // Clear user's input
+                    userAnswerInput.disabled = true;
+                    submitButton.classList.add('hidden');
+                    showAnswerButton.classList.add('hidden');
+                    skipProblemButton.classList.add('hidden');
+                    newProblemButton.classList.remove('hidden');
+                    newProblemButton.textContent = 'Next Problem';
+                });
+
+                skipProblemButton.addEventListener('click', () => {
+                    setProblem();
+                });
+                
+                newProblemButton.addEventListener('click', () => {
+                    setProblem();
+                });
+                
+                setProblem();
+            }
+
+            // --- Lesson 1 Practice Problem Logic ---
+            const problems1 = [
+                { problem: '5 + 2 * 3', answer: 11 },
+                { problem: '10 - 6 / 2', answer: 7 },
+                { problem: '(4 + 6) / 2', answer: 5 },
+                { problem: '3 * (2 + 4) - 5', answer: 13 },
+                { problem: '100 / (10 - 5)', answer: 20 },
+                { problem: '7 * 2^2', answer: 28 },
+                { problem: '15 - 3 * 4', answer: 3 },
+                { problem: '4 + 8 / 2 - 1', answer: 7 },
+                { problem: '18 / 3 + 2 * 4', answer: 14 },
+                { problem: '12 - (5 + 3)', answer: 4 },
+                { problem: '2 * (8 - 3)^2', answer: 50 },
+            ];
+            setupPracticeProblem(1, problems1);
+
+            // --- Lesson 2 Practice Problem Logic ---
+            const problems2 = [
+                { problem: '-5 + 3', answer: -2 },
+                { problem: '-10 - 5', answer: -15 },
+                { problem: '4 * (-6)', answer: -24 },
+                { problem: '-20 / (-4)', answer: 5 },
+                { problem: '8 - (-2)', answer: 10 },
+                { problem: '-12 + (-4)', answer: -16 },
+                { problem: '7 * (-5)', answer: -35 },
+                { problem: '(-30) / 6', answer: -5 },
+                { problem: '(-15) - (-10)', answer: -5 },
+                { problem: '(-9) * (-3)', answer: 27 },
+                { problem: '45 / (-9)', answer: -5 },
+            ];
+            setupPracticeProblem(2, problems2);
+            
+            // --- Lesson 3 Practice Problem Logic ---
+            const problems3 = [
+                { problem: '4(x + 3)', answer: '4x+12' },
+                { problem: '2(3x - 1)', answer: '6x-2' },
+                { problem: '-5(x - 2)', answer: '-5x+10' },
+                { problem: '3(-2x + 5)', answer: '-6x+15' },
+                { problem: '-(x + 7)', answer: '-x-7' },
+                { problem: '6(2x + 1)', answer: '12x+6' },
+                { problem: '7(x - 4)', answer: '7x-28' },
+                { problem: '-2(3x + 8)', answer: '-6x-16' },
+                { problem: 'x(x + 5)', answer: 'x^2+5x' },
+            ];
+            setupPracticeProblem(3, problems3);
+
+            // --- Lesson 4 Practice Problem Logic ---
+            const problems4 = [
+                { problem: '7x + 2 + 3x - 5', answer: '10x-3' },
+                { problem: '4y - 8y + 5', answer: '-4y+5' },
+                { problem: '5 + 2a - a - 3', answer: 'a+2' },
+                { problem: '8x + 4y - 3x - 2y', answer: '5x+2y' },
+                { problem: '9 - z + 2z - 1', answer: 'z+8' },
+                { problem: '-6x + 2x - 10', answer: '-4x-10' },
+                { problem: '3b - 1 + b + 6', answer: '4b+5' },
+                { problem: '12m + 2n - 5m + n', answer: '7m+3n' },
+                { problem: '5x^2 + 2x + 3x^2 - x', answer: '8x^2+x' },
+            ];
+            setupPracticeProblem(4, problems4);
+
+            // --- Lesson 5 Practice Problem Logic ---
+            const problems5 = [
+                { problem: '2x + 4 = 10', answer: 3 },
+                { problem: 'x - 5 = 8', answer: 13 },
+                { problem: '3y = 21', answer: 7 },
+                { problem: 'x / 2 = 5', answer: 10 },
+                { problem: '4x + 1 = 9', answer: 2 },
+                { problem: '7x - 2 = 12', answer: 2 },
+                { problem: '5x = 30', answer: 6 },
+                { problem: '-2x + 8 = 4', answer: 2 },
+                { problem: 'y / 3 - 1 = 2', answer: 9 },
+                { problem: '6x + 10 = 4', answer: -1 },
+            ];
+            setupPracticeProblem(5, problems5);
+            
+            // --- Lesson 6 Practice Problem Logic ---
+            const problems6 = [
+                { problem: '8x + 16', answer: '8(x+2)' },
+                { problem: '9y - 3', answer: '3(3y-1)' },
+                { problem: '5z^2 + 10z', answer: '5z(z+2)' },
+                { problem: '4ab + 8a', answer: '4a(b+2)' },
+                { problem: '12c - 18', answer: '6(2c-3)' },
+                { problem: '14x^2 - 7x', answer: '7x(2x-1)' },
+                { problem: '15m + 20mn', answer: '5m(3+4n)' },
+                { problem: '2y^3 + 6y^2', answer: '2y^2(y+3)' },
+                { problem: '3x^2y - 6xy', answer: '3xy(x-2)' },
+            ];
+            setupPracticeProblem(6, problems6);
+        });
+    </script>
+</body>
+</html>
